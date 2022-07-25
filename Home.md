@@ -278,4 +278,20 @@ pom：
 ###  原理概念：  
     why：屏蔽底层消息中间件的差异。what：构建消息驱动服务的框架。Binder
 
+https://docs.spring.io/spring-cloud-stream/docs/3.2.5-SNAPSHOT/reference/html/spring-cloud-stream.html
+
+目标绑定器：负责提供与外部消息传递系统集成的组件。
+
+目的地绑定：外部消息系统和最终用户提供的应用程序代码（生产者/消费者）之间的桥梁。
+
+消息：生产者和消费者用来与目标绑定器（以及通过外部消息系统的其他应用程序）进行通信的规范数据结构。
+
 ###  使用方法：
+yml:
+
+```
+```
+
+pom:
+```
+```
