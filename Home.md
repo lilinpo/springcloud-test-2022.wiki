@@ -114,5 +114,130 @@ public interface PaymentFeignService {
 ```
 @FeignClient
 ## 三： hystrix服务熔断
+
+### 原理概念：
+
+需要一种机制，使得单个服务出现故障时，整个集群可用性不受到影响。Hystrix就是实现这种机制的框架
+
+Hystrix提供的熔断器就有类似功能，应用调用某个服务提供者，当一定时间内请求总数超过配置的阈值，且窗口期内错误率过高，那Hystrix就会对调用请求熔断，后续的请求直接短路，直接进入降级逻辑，执行本地的降级策略。Hystrix具有自我调节的能力，熔断器打开在一定时间后，会尝试通过一个请求，并根据执行结果调整熔断器状态
+
+Hystrix降级逻辑作为兜底的策略，当出现业务执行异常、线程池或信号量已满、执行超时等情况时，会进入降级逻辑。降级逻辑中应从内存或静态逻辑获取通用返回，尽量不依赖依赖网络调用，如果未实现降级方法或降级方法中也出现异常，则业务线程中会引发异常。
+
+### 使用方式：
+
+注解：@EnableCircuitBreaker @DefaultProperties  @HystrixCommand
+
+pom文件：
+```
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-netflix-hystrix</artifactId>
+      </dependency>
+```
+示例：
+```
+    @HystrixCommand(fallbackMethod = "paymentInfoTimeOutHandler", commandProperties = {
+            @HystrixProperty(name = "execution.isolation.thread.timeoutInMilliseconds", value = "3000")
+    })
+```
 ## 四： gateway网关
+
+###  原理概念：
+网关的角色是作为一个 API 架构，用来保护、增强和控制对于 API 服务的访问。API 网关是一个处于应用程序或服务（提供 REST API 接口服务）之前的系统，用来管理授权、访问控制和流量限制等，这样 REST API 接口服务就被 API 网关保护起来，对所有的调用者透明。因此，隐藏在 API 网关后面的业务系统就可以专注于创建和管理服务，而不用去处理这些策略性的基础设施。
+
+###  代码使用：
+
+yml:
+```
+spring:
+  application:
+    name: cloud-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true #开启利用微服务名进行路由
+      routes:
+        - id: payment_routh1
+          # uri: http://localhost:8001
+          uri: lb://cloud-payment-service #在eureka上注册的服务
+          predicates:
+            - Path=/payment/get/**
+        - id: payment_routh2
+          # uri: http://localhost:8001
+          uri: lb://cloud-payment-service
+          predicates:
+            - Path=/payment/discovery/**
+            - After=2022-07-24T17:05:54.067+08:00[Asia/Shanghai]
+#            - Cookie=username,admin
+```
+pom:
+
+```
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-gateway</artifactId>
+      </dependency>
+```
+
+代码示例：
+
+```
+@Component
+@Slf4j
+public class MyGatewayFilter implements GlobalFilter, Ordered {
+    @Override
+    public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
+        log.info("*****************come in my filter*****************");
+        String uname = exchange.getRequest().getQueryParams().getFirst("uname");
+        if (StrUtil.isEmpty(uname)) {
+            log.info("非法用户");
+            exchange.getResponse().setStatusCode(HttpStatus.NOT_ACCEPTABLE);
+            return chain.filter(exchange);
+        }
+        return chain.filter(exchange);
+    }
+
+    @Override
+    public int getOrder() {
+        return 0;
+    }
+}
+```
 ## 五： config配置
+
+###  原理概念：
+出现出现多个微服务操作同一个数据库的情况，那么对于每个微服务都需要重复配置数据库信息，而且当数据库信息改动时也难以维护。因此一套集中的、动态的配置管理设施是必不可少。的。SpringCloud Config为微服务架构中的微服务提供集中化的外部配置支持，配置服务器为各个不同微服务应用的所有环境提供了一个中心化的外部配置。SpringCloud Config 具体分为客户端和服务端两部分。
+### 使用方法：
+
+注解：@EnableConfigServer
+
+yml:
+```
+spring:
+  application:
+    name: cloud-config-service
+  datasource:
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/lilinpo?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/lilinpo/springcloud-config.git #git地址
+          search-paths:
+            - springcloud-config
+      label: main
+```
+pom:
+```
+        <!-- SpringConfig Server -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-config-server</artifactId>
+        </dependency>
+
+```
