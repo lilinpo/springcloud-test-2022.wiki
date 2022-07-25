@@ -259,10 +259,14 @@ pom:
 
 ###  原理概念：  
   config的绝配，能够实现动态刷新，只支持RabbitMQ和kafka  本次使用消息队列：RabbitMQ来实现服务的通知订阅  安装完后有个sbin目录 访问15672 guest guest
+  需要触发一个节点（可以通知config-server  或  某一节点）通知所有。
+  需要在config-server中添加消息总线支持，客户服务端也需要配置，连接到消息总线上：
 
 ###  使用方法：
 
-yml:
+注解：@RefreshScope
+
+yml:（bus刷新配置，RabbitMQ配置）
 ```
 ```
 
