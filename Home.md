@@ -73,7 +73,7 @@ eureka:
 
 Feign是一个http请求调用的轻量级框架，可以以Java接口注解的方式调用Http请求。Spring Cloud引入 Feign并且集成了Ribbon实现客户端负载均衡调用。
 
-封装了Http调用流程，更适合面向接口化的变成习惯
+封装了Http调用流程，更适合面向接口化的变成习惯（没有Feign可以使用restTemplate的方式去调用api）
 
 ### 使用方式：
 注解：@EnableFeignClients  @FeignClient
