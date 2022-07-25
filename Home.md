@@ -15,48 +15,103 @@
 
 ### 使用方式：
 
-  注解（区分服务端和客户端）：  @EnableEurekaServer
+  注解（区分服务端和客户端）：  @EnableEurekaServer  @EnableEurekaClient  @EnableDiscoveryClient
 
   yml文件:
 
-`eureka:`
+服务端
 
-  `instance:`
+```
+eureka:
+  instance:
+    hostname: eureka7001.com
+    prefer-ip-address: true
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://eureka7002.com:7002/eureka/
+  server:
+    enable-self-preservation: false
+    eviction-interval-timer-in-ms: 2000
+```
 
-    `hostname: eureka7001.com`
+服务注册端
 
-    `prefer-ip-address: true`
-
-  `client:`
-
-    `register-with-eureka: false`
-
-    `fetch-registry: false`
-
-    `service-url:`
-
-      `defaultZone: http://eureka7002.com:7002/eureka/`
-
-  `server:`
-
-    `enable-self-preservation: false`
-
-    `eviction-interval-timer-in-ms: 2000`
+```
+eureka:
+  client:
+    register-with-eureka: true
+    fetchRegistry: true
+    service-url:
+      defaultZone: http://eureka7002.com:7002/eureka/,http://eureka7001.com:7001/eureka/
+  instance:
+    instance-id: payment8001
+    prefer-ip-address: true
+    # 发送心跳时间间隔
+    lease-expiration-duration-in-seconds: 2
+    # 等待时间上线`
+    lease-renewal-interval-in-seconds: 1
+```
 
   pom文件-----（区分服务端和客户端）: 
+```
+      <dependency>
+       <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+      </dependency>
+```
 
-`      <dependency>`
-
-        `<groupId>org.springframework.cloud</groupId>`
-
-        `<artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>`
-
-      `</dependency>`
 
 ## 二：Feign服务调用
 
-### 使用方式：
+### 原理概念：
 
+Feign是一个http请求调用的轻量级框架，可以以Java接口注解的方式调用Http请求。Spring Cloud引入 Feign并且集成了Ribbon实现客户端负载均衡调用。
+
+封装了Http调用流程，更适合面向接口化的变成习惯
+
+### 使用方式：
+注解：@EnableFeignClients
+
+yml:
+
+```
+eureka:
+  client:
+    register-with-eureka: false
+    service-url:
+      defaultZone: http://eureka7002.com:7002/eureka/,http://eureka7001.com:7001/eureka/
+ribbon:
+  ReadTimeout: 5000
+  ConnnectTimeout: 5000
+```
+pom:
+
+```
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-openfeign</artifactId>
+      </dependency>
+```
+
+示例：
+
+```
+@Component
+@FeignClient(value = "CLOUD-PAYMENT-SERVICE")
+public interface PaymentFeignService {
+    @GetMapping(value = "/payment/get/{recordId}")
+    CommonResult getPaymentById(@PathVariable("recordId") long recordId);
+
+    @GetMapping(value = "/payment/feign/timeout")
+    String timeout();
+}
+```
 @FeignClient
 ## 三： hystrix服务熔断
 ## 四： gateway网关
