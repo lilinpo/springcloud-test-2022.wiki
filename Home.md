@@ -278,7 +278,8 @@ pom：
 ## 七： springcloud-stream
 
 ###  原理概念：  
-    why：屏蔽底层消息中间件的差异。what：构建消息驱动服务的框架。Binder
+
+why：屏蔽底层消息中间件的差异。what：构建消息驱动服务的框架。Binder
 
 https://docs.spring.io/spring-cloud-stream/docs/3.2.5-SNAPSHOT/reference/html/spring-cloud-stream.html
 
@@ -289,6 +290,9 @@ https://docs.spring.io/spring-cloud-stream/docs/3.2.5-SNAPSHOT/reference/html/sp
 消息：生产者和消费者用来与目标绑定器（以及通过外部消息系统的其他应用程序）进行通信的规范数据结构。
 
 ###  使用方法：
+
+注解： @enableBinding 消息推送、  
+
 yml:
 
 ```
