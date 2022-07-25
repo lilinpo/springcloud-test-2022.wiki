@@ -76,7 +76,7 @@ Feign是一个http请求调用的轻量级框架，可以以Java接口注解的�
 封装了Http调用流程，更适合面向接口化的变成习惯
 
 ### 使用方式：
-注解：@EnableFeignClients
+注解：@EnableFeignClients  @FeignClient
 
 yml:
 
@@ -112,7 +112,7 @@ public interface PaymentFeignService {
     String timeout();
 }
 ```
-@FeignClient
+
 ## 三： hystrix服务熔断
 
 ### 原理概念：
