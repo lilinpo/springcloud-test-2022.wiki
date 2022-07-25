@@ -15,6 +15,44 @@
 
 ### 使用方式：
 
+  注解：  @EnableEurekaServer
+
+  yml文件:
+
+`eureka:`
+
+  `instance:`
+
+    `hostname: eureka7001.com`
+
+    `prefer-ip-address: true`
+
+  `client:`
+
+    `register-with-eureka: false`
+
+    `fetch-registry: false`
+
+    `service-url:`
+
+      `defaultZone: http://eureka7002.com:7002/eureka/`
+
+  `server:`
+
+    `enable-self-preservation: false`
+
+    `eviction-interval-timer-in-ms: 2000`
+
+  pom文件: 
+
+`      <dependency>`
+
+        `<groupId>org.springframework.cloud</groupId>`
+
+        `<artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>`
+
+      `</dependency>`
+
 ## 二：Feign服务调用
 
 ### 使用方式：
