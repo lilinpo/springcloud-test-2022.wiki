@@ -140,6 +140,19 @@ pom文件：
             @HystrixProperty(name = "execution.isolation.thread.timeoutInMilliseconds", value = "3000")
     })
 ```
+
+### 可视化管理（实时监管访问峰值）
+
+注解：@EnableHystrixDashboard
+
+pom:
+```
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-netflix-hystrix-dashboard</artifactId>
+      </dependency>
+```
+
 ## 四： gateway网关
 
 ###  原理概念：
