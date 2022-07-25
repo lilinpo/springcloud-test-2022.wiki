@@ -15,7 +15,7 @@
 
 ### 使用方式：
 
-  注解：  @EnableEurekaServer
+  注解（区分服务端和客户端）：  @EnableEurekaServer
 
   yml文件:
 
@@ -43,7 +43,7 @@
 
     `eviction-interval-timer-in-ms: 2000`
 
-  pom文件: 
+  pom文件-----（区分服务端和客户端）: 
 
 `      <dependency>`
 
