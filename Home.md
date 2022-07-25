@@ -291,6 +291,8 @@ https://docs.spring.io/spring-cloud-stream/docs/3.2.5-SNAPSHOT/reference/html/sp
 
 重复消费问题：多个消费服务同时拿到消息去处理，可以通过消息分组的方式去解决这个问题。
 
+消息丢失问题：消费服务重启会丢失消息生产上的数据，也可以通过消息分组的方式避免。
+
 ###  使用方法：
 
 注解： @enableBinding 消息推送、  
