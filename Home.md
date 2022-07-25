@@ -289,6 +289,8 @@ https://docs.spring.io/spring-cloud-stream/docs/3.2.5-SNAPSHOT/reference/html/sp
 
 消息：生产者和消费者用来与目标绑定器（以及通过外部消息系统的其他应用程序）进行通信的规范数据结构。
 
+重复消费问题：多个消费服务同时拿到消息去处理，可以通过消息分组的方式去解决这个问题。
+
 ###  使用方法：
 
 注解： @enableBinding 消息推送、  
