@@ -255,11 +255,11 @@ pom:
 
 ```
 
-## 五： bus总线
+## 六： bus总线
 
 ###  原理概念：  
-  config的绝配，能够实现动态刷新，只支持RabbitMQ和kafka  本次使用消息队列：RabbitMQ来实现服务的通知订阅  安装完后有个sbin目录 访问15672 guest guest
-  需要触发一个节点（可以通知config-server  或  某一节点）通知所有。
+  config的绝配，实现动态刷新，无需服务重启，能够实现全局通知和定点通知。只支持RabbitMQ和kafka  本次使用消息队列：RabbitMQ来实现服务的通知订阅  安装完后有个sbin目录 访问15672 guest guest
+  需要触发一个节点（可以通知config-server  或  某一节点）通知所有（加上参数可实现定点通知）。
   需要在config-server中添加消息总线支持，客户服务端也需要配置，连接到消息总线上：
 
 ###  使用方法：
@@ -273,3 +273,9 @@ yml:（bus刷新配置，RabbitMQ配置）
 pom：
 ```
 ```
+## 七： springcloud-stream
+
+###  原理概念：  
+    why：屏蔽底层消息中间件的差异。what：构建消息驱动服务的框架。Binder
+
+###  使用方法：
