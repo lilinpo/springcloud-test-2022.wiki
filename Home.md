@@ -295,13 +295,36 @@ https://docs.spring.io/spring-cloud-stream/docs/3.2.5-SNAPSHOT/reference/html/sp
 
 ###  使用方法：
 
-注解： @enableBinding 消息推送、  
-
+注解： EnableBinding(Source.class) 消息推送、 @EnableBinding(Sink.class) @StreamListener(Sink.INPUT)  消息接收
+ 
 yml:
 
 ```
+spring:
+  application:
+    name: cloud-stream-provider
+  cloud:
+    stream:
+      binders:
+        defaultRabbit:
+          type: rabbit
+          enviroment:
+            rabbitmq:
+              host: localhost
+              port: 5672
+              username: guest
+              password: guest
+      bindings:
+        output:
+          destination: studyExchange
+          content-type: application/json
+          binder: defaultRabbit
 ```
 
 pom:
 ```
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-starter-stream-rabbit</artifactId>
+      </dependency>
 ```
