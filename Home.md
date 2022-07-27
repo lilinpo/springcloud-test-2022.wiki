@@ -328,3 +328,32 @@ pom:
         <artifactId>spring-cloud-starter-stream-rabbit</artifactId>
       </dependency>
 ```
+## 八： cloudalibaba - nacos
+
+###  原理概念：  
+
+Nacos 支持几乎所有主流类型的“服务”的发现、配置和管理。Nacos 提供了一组简单易用的特性集，帮助您快速实现动态服务发现、服务配置、服务元数据及流量管理。
+
+###  使用方法：  
+
+注解： @EnableDiscoveryClient
+
+yml:
+```
+spring:
+  application:
+    name: cloud-order-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+service-url:
+  nacos-user-service: http://cloud-payment-service
+```
+pom：
+```
+      <dependency>
+        <groupId>com.alibaba.cloud</groupId>
+        <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
+      </dependency>
+```
